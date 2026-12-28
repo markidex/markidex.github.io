@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>码住单词 用户使用指南与技术支持</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #F5F5F7;
+  --card-bg: #FFFFFF;
+  --text: #1D1D1F;
+  --text-secondary: #515154;
+  --muted: #86868B;
+  --border: rgba(0, 0, 0, 0.08);
+  --accent: #0066CC;
+  --callout-bg: #F2F6FC;
+  --callout-border: #007AFF;
+  --code-bg: rgba(0, 0, 0, 0.055);
+  --th-bg: #FAFAFC;
+  --pill-bg: rgba(0, 0, 0, 0.05);
+  --pill-active-bg: #1D1D1F;
+  --pill-active-text: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card-bg: #1C1C1E;
+    --text: #F5F5F7;
+    --text-secondary: #D1D1D6;
+    --muted: #98989D;
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #4DA3FF;
+    --callout-bg: rgba(10, 132, 255, 0.12);
+    --callout-border: #0A84FF;
+    --code-bg: rgba(255, 255, 255, 0.11);
+    --th-bg: rgba(255, 255, 255, 0.05);
+    --pill-bg: rgba(255, 255, 255, 0.09);
+    --pill-active-bg: #F5F5F7;
+    --pill-active-text: #1D1D1F;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  background: color-mix(in srgb, var(--card-bg) 84%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand-icon {
+  border-radius: 7px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+}
+.brand-sub {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-pills {
+  display: inline-flex;
+  gap: 6px;
+}
+.nav-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 550;
+  text-decoration: none;
+  color: var(--text-secondary);
+  background: var(--pill-bg);
+  transition: opacity 0.15s ease;
+}
+.nav-pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+}
+.container {
+  max-width: 840px;
+  margin: 24px auto 56px;
+  padding: 0 16px;
+}
+.doc-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 36px 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+@media (max-width: 600px) {
+  .container { margin: 12px auto 36px; padding: 0 10px; }
+  .doc-card { padding: 22px 18px; border-radius: 14px; }
+  body { font-size: 15px; }
+}
+h1 {
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 0 0 14px;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: 20px;
+  line-height: 1.38;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 72px;
+}
+h3 {
+  font-size: 16.5px;
+  line-height: 1.45;
+  margin: 22px 0 8px;
+  scroll-margin-top: 72px;
+}
+p { margin: 10px 0; color: var(--text-secondary); }
+strong { color: var(--text); font-weight: 620; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul, ol {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+  color: var(--text-secondary);
+}
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0 6px; }
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 26px 0;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--text);
+  word-break: break-word;
+}
+.callout {
+  margin: 16px 0;
+  padding: 13px 16px;
+  background: var(--callout-bg);
+  border-left: 3.5px solid var(--callout-border);
+  border-radius: 10px;
+}
+.callout p { margin: 4px 0; color: var(--text); }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--th-bg);
+  font-weight: 620;
+  color: var(--text);
+  white-space: nowrap;
+}
+td { color: var(--text-secondary); }
+tr:last-child td { border-bottom: 0; }
+.footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/support">
+        <svg class="brand-icon" viewBox="0 0 1024 1024" width="30" height="30" aria-hidden="true">
+  <rect width="1024" height="1024" rx="228" fill="#FFFFFF"/>
+  <path fill="#30B0C7" d="M714 340L794 282L874 282L874 754A80 80 0 0 1 714 754Z"/>
+  <path fill="#33CC66" d="M512 580L728.72 235.75A80 80 0 0 1 859.28 328.25L577.28 726.25L512 680Z"/>
+  <path fill="#FF9929" d="M230 282L295.28 235.75L577.28 633.75A80 80 0 0 1 446.72 726.25L230 420Z"/>
+  <path fill="#FF4545" d="M150 754L150 282A80 80 0 0 1 310 282L310 754A80 80 0 0 1 150 754Z"/>
+  <circle cx="230" cy="282" r="29" fill="#FFFFFF"/>
+  <circle cx="512" cy="680" r="29" fill="#FFFFFF"/>
+  <circle cx="794" cy="282" r="29" fill="#FFFFFF"/>
+</svg>
+        <span>码住单词 <span class="brand-sub">/ Markidex</span></span>
+      </a>
+      <nav class="nav-pills" aria-label="文档导航">
+        <a class="nav-pill active" href="/support">使用指南与技术支持</a>
+        <a class="nav-pill" href="/privacy">隐私政策</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article class="doc-card">
+<h1 id="码住单词-用户使用指南与技术支持">码住单词 用户使用指南与技术支持</h1>
+<p>更新日期：2026 年 12 月 28 日<br>适用平台：iPhone / iPad（iOS / iPadOS 26.0 及以上） · Mac（macOS 26.0 及以上）</p>
+<p>欢迎使用 <strong>码住单词</strong>！这是一款融合 <strong>FSRS-7 科学遗忘曲线算法</strong>、<strong>正反同屏富媒体多页卡片</strong>、<strong>原生数理化公式与图片遮挡</strong>、<strong>多语种语音合成</strong> 与 <strong>沉浸式学习体验</strong> 的深度记忆工具，数据可通过你的个人 <strong>iCloud 备份</strong> 在多台 Apple 设备间安全同步。</p>
+<blockquote class="callout"><p>💡 <strong>快速直达</strong><br><br>本页面提供 <strong>「码住单词」</strong> 的完整功能指南与技术支持。如遇到 iCloud 备份同步、发音、词库下载或会员订阅等问题，可直接查阅文末的 <strong>「八、常见问题排查（FAQ）」</strong> 与 <strong>「九、联系技术支持」</strong>；在应用内 <strong>「我的 → 使用指南」</strong> 中也可以随时查看各功能的图文交互说明。</p></blockquote>
+<hr>
+<h2 id="一快速开始">一、快速开始</h2>
+<h3 id="1-登录账号与离线体验">1. 登录账号与离线体验</h3>
+<ol>
+<li>打开 <strong>码住单词</strong>，点击欢迎页底部的 <strong>「通过 Apple 登录」</strong>（Sign in with Apple）或 <strong>邮箱验证码登录</strong> 即可创建或登录账号（登录后可使用个人 iCloud 备份、内置词库下载、听力点数与会员权益；若此前在系统设置中停用过 Apple 登录授权，重新登录时还支持按提示一键合并原账号的权益与容量）。</li>
+<li>你也可以点击 <strong>「暂不登录，离线学习」</strong> 直接进入应用离线建卡与刷卡，随时可在 <strong>「卡组 → <code>+</code> → 导入示例卡组」</strong> 一键体验正反面、附页、挖空、数理化公式与记忆曲线效果。</li>
+<li>退出登录后仅会清除本地账号会话，<strong>本机卡片与学习记录不会被删除</strong>；重新使用同一 Apple ID 或绑定邮箱登录即可恢复账号额度与会员权益。个人 <strong>iCloud 备份</strong> 与系统 Apple 账户关联，切换系统 Apple ID 也绝不会清空本机卡组，只需系统登录可用 Apple ID 并开启 iCloud 即可使用。</li></ol>
+
+<h3 id="2-三大核心页面概览">2. 三大核心页面概览</h3>
+<p>应用底部（iPad / Mac 为顶部导航栏）分为三个主要标签页：</p>
+<div class="table-wrap"><table><thead><tr><th>页面</th><th>核心用途</th></tr></thead><tbody>
+<tr><td><strong>卡组</strong></td><td>创建、文件夹归类与归档管理学习卡组、导入/导出与加密分享卡片、进入卡组仪表盘、配置各卡组语种与发音线路</td></tr>
+<tr><td><strong>词书</strong></td><td>浏览并按需下载官方整理的十余个语种、2,600+ 本考纲/教材/核心词书，一键生成学习卡组（中国大陆地区及简体中文环境展示）</td></tr>
+<tr><td><strong>我的</strong></td><td>查看账号资料与专属 ID、每日打卡与印章容量奖励、卡片容量与听力点数明细、iCloud 备份管理、加密卡组管理、使用指南、打卡提醒、外观设置与联系我们</td></tr>
+</tbody></table></div>
+<blockquote class="callout"><p><strong>提示</strong>：高频使用的 <strong>「朗读模式」</strong> 与 <strong>「遮盖单词表」</strong> 已直接整合到卡片盒总览与卡片画廊的右上角（以及卡片盒长按/右键菜单），无需切换额外标签页即可随时开启。</p></blockquote>
+<hr>
+<h2 id="二卡组管理整理与导入导出">二、卡组管理、整理与导入导出</h2>
+<h3 id="1-新建文件夹归类与归档卡组">1. 新建、文件夹归类与归档卡组</h3>
+<p>在 <strong>「卡组」</strong> 页面右上角点击 <strong><code>+</code></strong> 进入 <strong>「添加卡组」</strong>，你可以按需选择：</p>
+<ul>
+<li><strong>手动创建</strong>：
+<ul>
+<li><strong>新建卡组</strong>：创建一个空白学习库，随时逐张录入卡片。</li></ul>
+</li>
+<li><strong>批量制作卡片</strong>：
+<ul>
+<li><strong>从 Excel / 电子表格导入</strong>：在应用内直接选择 <code>.xlsx / .csv / .tsv</code> 表格导入（页面内自带 1:1 表格排版图示规范与 AI 制表指令）。</li>
+<li><strong>AI 批量制卡</strong>：复制内置标准指令发给常用 AI，生成结构化文本后粘贴即可自动拆分为正反面与附页。</li></ul>
+</li>
+<li><strong>迁移与体验</strong>：
+<ul>
+<li><strong>iCloud 备份与恢复</strong>：跨设备手动上传本机卡组到个人 iCloud，或从 iCloud 下载恢复到当前设备。</li>
+<li><strong>从 Anki 导入</strong>：在应用内直接选取 <code>.apkg / .colpkg</code> 卡包，完整提取内嵌配图、原声音频与复习排期（若卡包使用了新版 Anki 专有 <code>zstd</code> 压缩，导出时勾选「支持旧版 Anki」后重新导出即可）。</li>
+<li><strong>导入 / 重新导入示例卡组</strong>：一键生成或恢复官方精选示例卡组。</li></ul>
+</li></ul>
+
+<blockquote class="callout"><p><strong>导入 <code>.markidexdeck</code> 归档与其他笔记格式</strong>：对于 <code>.markidexdeck</code>（兼容早期 <code>.markiletdeck</code> / <code>.markiideck</code>）卡组归档文件，以及 <code>.txt</code>、<code>.xml</code>（欧路/有道/金山生词本）、<code>.opml</code>（幕布/WorkFlowy）、<code>.md</code>（Notion/Obsidian）文件，可直接从系统「文件」、隔空投送（AirDrop）或微信/QQ 中选择 <strong>「用码住单词打开」</strong> 导入；Mac 端还支持将文件直接拖入应用窗口，或通过顶部菜单栏 <strong>「文件 → 导入卡组 (.markidexdeck)...」</strong> 导入。</p></blockquote>
+<p>在卡组列表页：</p>
+<ul>
+<li><strong>顶部页签与自建文件夹</strong>：顶部常驻 <strong>「我的」</strong> 与 <strong>「已归档」</strong>，中间支持随时新建多个自建文件夹整理卡组。每个未归档卡组同一时刻只在一个位置出现（移入自建文件夹后会自动从「我的」搬走，不重复占位置）；点击顶部 <strong>「管理」</strong>（或长按页签）可新建文件夹与拖拽排序，排在第 1 位的页签会作为默认首页；仅删除文件夹<strong>不会删除</strong>里面的卡组。暂时不学的旧卡组可在卡组菜单中点 <strong>「归档」</strong> 收进 <strong>「已归档」</strong>，随时可恢复。</li>
+<li><strong>长按或拖拽卡组</strong>：可自由调整卡组排序。</li>
+<li><strong>点击卡组右下角的「语种 · 发音线路」胶囊</strong>：可快速更改该卡组正面的朗读语种与发音线路。</li>
+<li><strong>点击卡组右上角「更多（<code>...</code>）」菜单</strong>：可归入文件夹、修改/删除颜色、设置语种与发音、发起 iCloud 备份、导出普通卡组或发起加密分享、复制卡组、归档、修复序号、清空记忆状态（支持 <strong>「保留掌握，仅清空记录」</strong> 或 <strong>「连同掌握一起清空」</strong>）、重命名或删除卡组。</li></ul>
+
+<h3 id="2-多格式外部卡组导入与增量更新">2. 多格式外部卡组导入与增量更新</h3>
+<ul>
+<li><strong>支持 7 种主流学习与笔记格式</strong>：
+<ul>
+<li><strong>Anki 卡包（<code>.apkg / .colpkg</code>）</strong>：原生保留粗斜体、下划线、删除线、行内代码、8 色重点标注、HTML 表格、多张内嵌配图与原声音频（<code>.wav</code> 自动转码为高压缩 <code>.m4a</code>），将 <code>{{c1::...}}</code> / <code>{{c2::...}}</code> 自动映射为同组联动挖空，并支持迁移 Anki 学习记忆阶段与复习排期；</li>
+<li><strong>电子表格与词表（<code>.xlsx / .csv / .tsv / .txt</code>）</strong> 与 <strong>词典生词本（欧路 / 有道 / 金山 <code>.xml</code>）</strong>：智能识别表头与分隔符（推荐 UTF-8，自动兼容 GB18030 / UTF-16），原样无损保留数学符号、词性方括号与竖线等字面内容；</li>
+<li><strong>幕布 / WorkFlowy 大纲（<code>.opml</code>）</strong> 与 <strong>Notion / Obsidian 笔记（<code>.md</code>）</strong>：保留标题层级、引用、代码围栏、GFM 表格、<code>&lt;details&gt;</code> 折叠提示框及可读本地相对图片。</li></ul>
+</li>
+<li><strong>增量合并保护样式</strong>：将更新后的词表导入已有卡组时，系统优先按 <code>card_uuid</code> 或唯一正面词条匹配；<strong>若某页文字未变，将自动保护你在该页已添加的颜色、挖空或配图/录音不被覆盖</strong>；若文字有修订，则更新正文并保留原页已有附件。</li>
+<li><strong>快捷导入</strong>：除在应用内选择文件外，你也可以从系统「文件」、隔空投送（AirDrop）或微信/QQ 中选择「用码住单词打开」直接导入外部词表或 <code>.markidexdeck</code> 卡组归档；Mac 端还支持将文件直接拖入应用窗口。</li></ul>
+
+<h3 id="3-卡组归档导出与加密分享说明">3. 卡组归档导出与加密分享说明</h3>
+<ul>
+<li><strong>普通卡组导出（<code>.markidexdeck</code>）</strong>：用户自建卡组或从外部文件 / AI 批量导入的卡组，支持导出为 <code>.markidexdeck</code> 专用卡组归档文件，完整保留 <strong>富文本与 8 色荧光笔高亮、挖空遮罩与免读批注、数学与理化公式、配图与图片遮挡标注、语音录制、结构表格、弹出提示、行内选择题、关联卡片、多级分类树、彩色标签、星级评分以及 FSRS 学习进度</strong>；后续发布新版文件时支持学习者增量升级，完整保留其原有学习进度与个人分类。</li>
+<li><strong>加密分享与口令管理</strong>：在卡组右上角「更多」面板中选择 <strong>「加密分享」</strong>，可按卡片单独加密，支持设置免费预览张数、自定义或随机口令以及解锁人数上限；后续可在卡组「更多 → 加密分享 → 口令管理」或 <strong>「我的 → 加密卡组」</strong> 中随时查看/复制/更换或停用口令、管理已解锁用户、重发当前版本或从加密留存中一键恢复误删的原卡组。</li>
+<li><strong>版权保护说明</strong>：为保护词库版权，从内置 <strong>「词书」</strong> 词库中心直接下载导入的受保护词书不支持导出卡组归档或加密分享。</li></ul>
+
+<hr>
+<h2 id="三卡组仪表盘与卡片盒流转机制">三、卡组仪表盘与卡片盒流转机制</h2>
+<p>点进任意卡组，你会看到由「每日学习入口」「记忆状态」「记忆稳固度」「学习与统计」及「自定义分类」构成的完整视图。各盒子只是同一批卡片的不同筛选视角，<strong>不会重复创建或重复扣减容量</strong>。</p>
+<h3 id="1-每日学习入口与每日打卡">1. 每日学习入口与每日打卡</h3>
+<ul>
+<li><strong>今日学习（统一入口）</strong>：位于卡组仪表盘左上角，按本卡组设定的 <strong>「每日学习量」</strong>（右上角胶囊可一键调整学习量与打卡计划）统筹安排当日任务——<strong>优先抽取今日到期复习旧卡，剩余名额自动补位未学新卡</strong>。当卡组设为唯一的 <strong>「每日打卡」</strong> 主卡组、完成当日每日学习量且当日新学与到期复习累计不少于 <strong>10 张</strong> 时，可直接点击前往每日打卡页抽取 5 色 M 印章（晴蓝章 / 朱红章 / 翠绿章 / 紫晶章 / 黄金章），永久扩充卡片容量上限并生成打卡战报海报。</li>
+<li><strong>新卡片盒</strong>：收集尚未学习且未标为「掌握」的全新卡片。进入画廊后点击顶栏 <strong>「开始」</strong>，按本卡组「每日学习量」（优先对齐今日剩余新卡配额）抽取开局。只要对新卡评分（忘记 / 模糊 / 记住）或标为「掌握」，该卡即离开新卡片盒。卡组建有自定义分类时，顶栏会出现 <strong>「📁 全部分类 ▾」</strong> 章节筛选并自动记忆上次所选章节。</li>
+<li><strong>今日复习</strong>：自动汇集所有已学过、未标「掌握」且当前学习日内到期的卡片。复习过程中只要点到 <strong>「记住」</strong>，该卡即完成今日巩固并从「今日复习」移出，全部记住即可当日清零。</li>
+<li><strong>每日刷新时段</strong>：每日学习、今日复习与每日打卡统一固定在 <strong>凌晨 04:00</strong> 换日（当天 <code>04:00</code> 至次日 <code>03:59</code> 为同一学习日，凌晨 <code>04:00</code> 前学习仍计入前一天）。</li></ul>
+
+<h3 id="2-记忆状态打分与用户标记">2. 记忆状态、「打分」与「用户标记」</h3>
+<ul>
+<li><strong>掌握</strong>：手动标记为已完全掌握的卡片（轻点「掌握」按钮即标为掌握并直接跳到下一张）。不参与新卡片盒、今日复习、记忆稳固度与专项统计，仅保留在此处、「全部卡片」与所属分类中；若后续需要恢复学习，直接改点忘记 / 模糊 / 记住即可自动退出掌握并回到对应记忆状态盒。</li>
+<li><strong>忘记 / 模糊 / 记住</strong>：统一按该卡片<strong>最新一次产生</strong>的状态归盒（无论是正式复习「打分」还是「用户标记」，谁最新就按谁归入对应记忆状态盒；卡片左上角单槽位同步展示当前生效状态）。</li>
+<li><strong>打分</strong>（忘记 / 模糊 / 记住，左上角显示实心胶囊）：按 FSRS 推进下次复习时间、写入学习记录并计入每日打卡。无论在哪个卡片盒或遮盖单词表中，只要当前卡片处于<strong>未学新卡</strong>或<strong>已学到期</strong>状态，轻点即执行打分，并自动接管此前留下的用户标记。</li>
+<li><strong>用户标记（忘记 / 模糊 / 记住，左上角切换为同色浅底描边胶囊）</strong>：当卡片处于<strong>已学未到期</strong>状态（或处于掌握态尚未到期）时，在任意卡片盒或遮盖单词表中点击同一组按钮会自动设为用户标记：
+<ul>
+<li><strong>不改动</strong> 卡片原有的 FSRS 记忆参数与复习日程，不写学习记录、不计入打卡；</li>
+<li>按最新状态将该卡归入对应记忆状态盒中，随时点选其他档位或「掌握」即可覆盖切换（点击左上角描边胶囊也可取消用户标记并回退至上一次算法打分状态）。</li></ul>
+</li></ul>
+
+<h3 id="3-记忆稳固度四档间隔分桶与-fsrs-7-算法">3. 记忆稳固度（四档间隔分桶）与 FSRS-7 算法</h3>
+<p>码住单词内置第 7 代自由间隔重复调度器 <strong>FSRS-7</strong>（结合慢稳定性、快稳定性双分量遗忘曲线与卡片难度）：</p>
+<ul>
+<li><strong>三个作答评分</strong>：
+<ul>
+<li><strong>忘记</strong>：记忆清零或回落，下次复习仍在当天，立即进入「今日复习」等待巩固。</li>
+<li><strong>模糊</strong>：稳定性小幅增长、难度略升，按 FSRS 推算下次复习时间（落在当天则进「今日复习」，否则排入未来对应日期）。</li>
+<li><strong>记住</strong>：稳定性增幅最大，下次复习至少顺延到下一学习日（次日 <code>04:00</code> 后），立即完成当日任务。</li></ul>
+</li>
+<li><strong>四个记忆稳固度盒子</strong>（按当前期望保留率测算的遗忘间隔划分）：
+<ul>
+<li><strong>超短期（红色）</strong>：<code>&lt; 1 天</code></li>
+<li><strong>短期（橙色）</strong>：<code>1–10 天</code></li>
+<li><strong>中期（黄色）</strong>：<code>10–100 天</code></li>
+<li><strong>长期（绿色）</strong>：<code>≥ 100 天</code></li></ul>
+</li>
+<li><strong>参数调节与端侧模型校准</strong>：点击卡组首页 <strong>「今日复习」</strong> 右下角参数图标、<strong>「记忆稳固度」</strong> 标题右侧箭头（或在「卡片设置 → 卡片」中），可调节 <strong>期望保留率</strong>（70%–99%，推荐 90%，支持全局或当前卡组独立设置）与 <strong>最大复习间隔</strong>（30–730 天或不限制）。积累足够多的真实间隔复习记录后，还可在本地运行 <strong>「个人记忆模型校准」</strong> 微调 FSRS-7 权重（若验证未见提升将自动保留官方默认权重，且随 iCloud 同步至其他设备）。</li></ul>
+
+<h3 id="4-学习日历统计专项与分类">4. 学习日历、统计、专项与分类</h3>
+<ul>
+<li><strong>学习日历</strong>：按天回看打卡日期与当日学习卡片明细。</li>
+<li><strong>统计</strong>：查看全组记忆留存率、累计学习总用时、未来 7 天到期数量预测等数据。</li>
+<li><strong>专项</strong>：按遗忘次数、模糊次数、单次最长思考时长、记忆难度或稳固间隔自动筛选薄弱或夹生卡片。</li>
+<li><strong>已学习 / 全部卡片</strong>：浏览卡组词条，支持点击发音、切换卡片布局（标准 / 紧凑 / 更多大小）、排序（按卡片序号 / 按复习时间 / 按学习数据）以及右上角 <code>...</code> 进入 <strong>多选模式</strong> 批量整理。</li>
+<li><strong>分类</strong>：支持零复制多维归类，可创建最多 <strong>5 级</strong> 层级分类树，支持置顶分类、修改颜色、重命名、以此分类新建卡组、长按/右键开启朗读播放或遮盖单词表以及跨分类移卡；分类页顶栏可按 <strong>「全部 / 未学 / 已学」</strong> 过滤，方便按章节连续学新卡或只看已学卡；删除分类仅取消归类关系，<strong>不会删除卡片本身</strong>。</li></ul>
+
+<hr>
+<h2 id="四卡片学习与个性化操控">四、卡片学习与个性化操控</h2>
+<h3 id="1-多页立体卡片正反同屏与富媒体编辑器">1. 多页立体卡片、正反同屏与富媒体编辑器</h3>
+<p>每张卡片最多支持 <strong>7 个页面</strong>：<strong>正面</strong>、<strong>反面</strong> 以及 <strong>附页 1–5</strong>，点开编辑页右上角 <strong><code>?</code></strong> 即可随时查看交互图示。</p>
+<ul>
+<li><strong>正反同屏 / 单页切换与高效连建</strong>：
+<ul>
+<li>编辑页顶条可一键切换 <strong>「同屏 / 单页」</strong>，轻点 <strong><code>#序号</code></strong> 直接改卡序；同屏模式可上下拖动答案分割线调节比例、按 <code>Tab</code> 快速切换正反面并按需展开附页 1–5。</li>
+<li>新建卡片支持直选分类盒与标签，点 <strong>「下一张」</strong>（<code>⌘↩</code>）连续制卡；大屏分栏原地编辑还支持 <strong>「在下方插卡」</strong>（<code>⌥⌘N</code>）。</li></ul>
+</li>
+<li><strong>富文本排版、挖空遮罩与免读批注</strong>：
+<ul>
+<li>工具栏支持加粗（<code>⌘B</code>）、斜体（<code>⌘I</code>）、下划线（<code>⌘U</code>）、删除线（<code>⇧⌘X</code>）、行内代码（<code>⇧⌘M</code>）、上下标（<code>⌃⌘=</code> / <code>⌃⌘-</code>）、<strong>8 色深浅自适应文字色与 8 色荧光笔高亮（<code>⇧⌘H</code>）</strong>、项目/编号列表、引用缩进、分割线、一键清除格式（<code>⌘\</code>）及撤销/重做；Mac 端还支持 <code>⌘F</code> 页内查找替换。</li>
+<li><strong>挖空遮罩（<code>⇧⌘C</code>）</strong>：选中关键词设为挖空，正面默认遮盖且自动发音会智能停顿不泄题；学习时轻点任意挖空即可逐个揭晓答案（不触发误翻面），也可点击「全开/全遮」一键切换（Mac 端学习页支持三指轻点或 <code>⌃⌘D</code> 系统词典查词）。</li>
+<li><strong>免读批注（<code>⇧⌘K</code>）</strong>：选中音标、词性或中文备注设为免读，朗读卡片和开启「朗读模式」时会自动跳过这些批注且不扣听力点数。</li></ul>
+</li>
+<li><strong>7 类行内交互元素与上下文浮出编辑条</strong>：
+<ul>
+<li>选中文字再点击工具栏插入图标，元素会直接挂载在原文上；未选文字则在光标处插入图标胶囊或原生数学公式。点击或将光标移入元素时，工具栏上方自动浮出编辑条，可直接试听录音、进入图片工作台、修改公式或移除。</li>
+<li><strong>插入图片与「编辑图片」无损工作台</strong>：支持相册、文件、剪贴板与拖放导入（本地自动旋正方向并剥除 GPS 与拍摄设备 EXIF 元数据）。选中图片点 <strong>「编辑图片」</strong> 可进入双层无损工作台：用 <strong>画笔 / 荧光笔</strong>（3 档粗细、7 色、局部/整笔橡皮）圈画重点，用 <strong>色块遮挡</strong>（拖拽新建、四角缩放、点选改色）盖住图片局部制作图像挖空（学习时轻点色块逐个揭晓，再点盖回），或按 <strong>自由 / <code>1:1</code> / <code>4:3</code> / <code>3:4</code> / <code>16:9</code></strong> 无损裁剪，并可随时撤销或还原原图。</li>
+<li><strong>数学与理化公式编辑器</strong>：支持 <strong>行内公式</strong> 与 <strong>独立居中</strong> 实时原生 LaTeX 预览，空槽自动显示虚线 <code>□</code>；点模板后光标自动定位进 <code>{}</code>，点击 <strong>「下一格」</strong>（或实体键盘 <code>Tab</code> / Mac <code>⇧Tab</code>）智能跳往下一空位；先选中已有式子再点模板可一键包裹套用，底部内置 <strong>常用结构、微积分与求和、关系与运算、希腊与集合、化学与物理</strong> 5 大类模板。</li>
+<li>还支持 <strong>录制语音</strong>（原地麦克风录音并在浮条直接试听）、<strong>弹出提示</strong>、<strong>结构表格</strong>（学习页窄屏支持独立横向滑动）、<strong>行内选择题</strong>（在卡片内直接交互自测）与 <strong>链接卡片</strong>（划词建立关联并支持多卡同屏对比）。</li></ul>
+</li>
+<li><strong>剪贴板贴图、Markdown 解析与文件拖放</strong>：
+<ul>
+<li>工具栏剪贴板菜单提供 <strong>「贴剪贴板图片」</strong>（iPad / Mac 支持直接拖放图片文件进画布及 <code>⌘V</code> 贴图）与 <strong>「粘贴并解析 Markdown」</strong>（一键还原粗体、列表、代码、表格与 <code>$...$</code> / <code>$$...$$</code> 数学公式）；普通粘贴网页或文档文本时会自动净化杂乱背景色与字号。</li></ul>
+</li>
+<li><strong>卡片元数据与多页展示</strong>：支持添加 <strong>1–5 星重要度评分（支持半星）</strong>、<strong>彩色标签</strong>、<strong>卡片专属彩色边框</strong> 以及 <strong>双向关联卡片</strong>（支持多卡同屏对比并一键返回原卡）；在 <strong>「卡片设置 → 卡片」</strong> 中还可开启 <strong>卡片正反互换</strong>、<strong>反面/附页同时显示正面</strong>、<strong>轻点卡片循环翻阅附页</strong>，并可将图片、表格与提示胶囊切换为 <strong>「段落内」原地展开</strong> 或 <strong>「悬浮层」独立弹出</strong>。</li></ul>
+
+<h3 id="2-单手操作悬浮编组与工具栏系统">2. 单手操作、悬浮编组与工具栏系统</h3>
+<p>在学习页点击右上角齿轮进入 <strong>「卡片设置 → 按钮」</strong>（或点击工具栏上的 <strong>「按钮编组」</strong> 图标），你可以按习惯定制操控方式：</p>
+<ul>
+<li><strong>三种标记方式切换</strong>：支持在 <strong>「固定」底栏</strong>、<strong>「浮动」按钮</strong> 与 <strong>「单手操作」</strong>（以及外接键盘模式）之间自由切换，并可按需隐藏「模糊」档位。</li>
+<li><strong>浮动按钮与自由编组</strong>：悬浮式「忘记 / 模糊 / 记住 / 掌握」按钮、「上一张 / 下一张」切换按钮（拖近卡片左右边缘自动贴边吸附）与「附页」轮转/直达按钮，均支持自由拖动位置、调节尺寸，或点击卡片右上角 <strong>「按钮编组」</strong> 将多个按钮拼合为胶囊同移、拆分为独立单球。</li>
+<li><strong>单手操作（扇形虚拟摇杆）</strong>：闲置时收起为半透明微球，<strong>轻点中心</strong>可自定义为翻面、发音、切换附页、下一张或标为掌握（长按微球可自由挪位）；手指滑出即展开四向扇形光环（<strong>向上上一张、向左忘记、向右记住、向下模糊</strong>）。</li>
+<li><strong>沉浸模式与 Mac 悬浮学习条</strong>：支持横屏沉浸学习，且横竖屏各自记忆悬浮控件位置；Mac 端还可开启置顶悬浮的 <strong>迷你学习控制条</strong>，边看文档资料边操控刷卡。</li>
+<li><strong>四区工具栏按钮自由混排</strong>：学习页的快捷功能按钮（搜索、排版调节、Anki 字段筛选、学习数据、按钮编组 [iPhone/iPad]、键盘快捷键 [iPad/Mac]、迷你学习控制条 [Mac]、编辑、标签、星级、彩色边框、加入分类、关联卡片及常驻的卡片设置）支持在 <strong>「卡片右上角」「工具栏左侧」「工具栏右侧」与「已隐藏」</strong> 四个区域之间自由拖拽调序或隐藏（「卡片设置」始终保留入口）。</li>
+<li><strong>9 组可改键盘快捷键（Mac 与外接键盘 iPad）</strong>：支持点击直接重录单键热键并自动处理冲突，默认按键如下：
+<ul>
+<li><code>Left</code> 忘记 · <code>Up</code> 模糊 · <code>Right</code> 记住 · <code>Down</code> 标为掌握</li>
+<li><code>A</code> 上一张 · <code>D</code> 下一张 · <code>Space</code> 翻转正反面 · <code>Q</code> 切换附页 · <code>F</code> 发音朗读</li></ul>
+</li></ul>
+
+<h3 id="3-排版与显示自定义">3. 排版与显示自定义</h3>
+<p>在学习页点击工具栏 <strong>「排版」</strong> 图标，可分别为 <strong>正面</strong> 与 <strong>反面（附页自动跟随反面）</strong> 独立调整水平对齐、连续垂直留白比例（<code>0%–85%</code>，内置 <code>36% 黄金偏上</code>、<code>50% 正中</code> 等磁吸锚点）、字号（<code>12–80</code>）、五档字重与字体风格（系统 / 衬线 / 圆体 / 等宽），并支持一键同步应用到另一面。</p>
+<hr>
+<h2 id="五遮盖单词表与朗读模式">五、遮盖单词表与朗读模式</h2>
+<p>除经典翻卡学习外，你可以在任意卡组内直接开启 <strong>「遮盖单词表」</strong> 与 <strong>「朗读模式」</strong>（如需选择题自测，可直接在卡片编辑器中插入「行内选择题」元素）：</p>
+<h3 id="1-遮盖单词表">1. 遮盖单词表</h3>
+<ul>
+<li><strong>快捷入口</strong>：进入任意卡片画廊后点击右上角第二个图标（遮盖单词表图标），或在卡片盒总览页长按/右键目标卡片盒选择 <strong>「遮盖单词表」</strong>。</li>
+<li><strong>三种遮盖模式与防偷看</strong>：支持 <strong>「双语」</strong>（单词与释义全显）、<strong>「遮释义」</strong>（看词忆义，轻按右侧揭晓）、<strong>「遮单词」</strong>（看义忆词，轻按左侧揭晓），并可开启 <strong>「只揭开一处」</strong>（点下一个时自动盖回上一个）。</li>
+<li><strong>交互特性</strong>：
+<ul>
+<li>点击单词或释义即可触发发音朗读。</li>
+<li>iPhone 与 iPad 端支持拖动两列之间的中轴竖线自由调节列宽，还可在单词表设置中开启 <strong>「拖动分割线联动字号」</strong>，并支持 <strong>左撇子操控布局</strong> 与 <strong>互换单词/释义列</strong>。</li>
+<li>行内标记按钮与学习页共享同一套自动分流规则：对<strong>未学新卡与已学到期卡</strong>执行 FSRS 打分排期（同行改选原地无损改评），对<strong>未到期已学卡</strong>自动执行 <strong>用户标记（忘记 / 模糊 / 记住）</strong> 按最新状态归入对应记忆状态盒（不影响复习排期），随时改点其他档位或 <strong>「掌握」</strong> 即可覆盖切换；并可开启 <strong>「标记后单词立刻消失」</strong>（支持分别勾选哪种状态会立即移出，右上角提供撤销按钮）。</li>
+<li>支持进入 <strong>多选</strong> 批量加入分类或整理。</li></ul>
+</li></ul>
+
+<h3 id="2-朗读模式">2. 朗读模式</h3>
+<ul>
+<li><strong>快捷入口与多盒组合连播</strong>：在卡片盒总览页点右上角第三个 <strong>耳机图标</strong> 打开 <strong>「朗读模式」</strong>，可自由勾选多个卡片盒或自定义分类去重连播；也可长按/右键单个卡片盒选择 <strong>「朗读播放」</strong>。</li>
+<li><strong>后台播放与缓存预检测</strong>：支持切到后台或锁屏后持续播放，完美适配锁屏媒体控制、灵动岛与耳机线控（播放/暂停、上一词、下一词），并支持本地语音缓存预检测。</li>
+<li><strong>科学时序流程</strong>：在播放器右上角打开 <strong>「朗读设置」</strong>，可通过开关和底部的 <strong>可交互单卡朗读流程图</strong> 直观调整每一步：
+<ol>
+<li>正面外语朗读（支持 1 遍或 2 遍）；</li>
+<li><strong>慢速二次强化朗读（Pro）</strong>：常速读完后以 <code>0.5x–0.85x</code>（默认 <code>0.75x</code>）慢速再读一遍，强化发音细节；</li>
+<li>思考留白停顿（<code>1.0s</code> / <code>1.5s</code> / <code>2.0s</code> / <code>3.0s</code>）；</li>
+<li>揭晓并朗读反面释义（可自由开关）。</li></ol>
+</li></ul>
+
+<hr>
+<h2 id="六内置词书与多语种发音">六、内置词书与多语种发音</h2>
+<h3 id="1-内置在线词库词书页面">1. 内置在线词库（「词书」页面）</h3>
+<ul>
+<li>在底部 <strong>「词书」</strong> 标签页右上角可切换语种（目前涵盖英语、日语、韩语、法语、德语、西班牙语、俄语、意大利语、葡萄牙语、泰语、越南语、印尼语、阿拉伯语等语种，持续扩充中），支持当前语种内检索及跨语种全局检索。</li>
+<li>词书按需从云端下载并导入为新卡组；若词库有新版本更新，详情页会提示 <strong>「此词书已有新版本」</strong>，下载新版会新建一个卡组，<strong>不会覆盖</strong> 你原有的卡组、学习进度和笔记。</li>
+<li><strong>每日下载额度</strong>：非会员每天可下载 <strong>3 本</strong> 词书，Pro 会员每天可下载 <strong>10 本</strong>，每日 <strong>0 点</strong> 自动恢复（同一天下载同一版本不重复计数）。</li></ul>
+
+<h3 id="2-发音方式与多页独立记忆">2. 发音方式与多页独立记忆</h3>
+<p>点击任意卡片左下角的 <strong>语种与发音胶囊</strong>，即可为当前页面选择语种、发音方式与具体音色（正面跟随卡组语种，反面及附页 1–5 可单独记忆，默认中文）：</p>
+<ul>
+<li><strong>本机语音（0 点 · 离线可用）</strong>：使用 Apple 系统自带语音合成，免流量且随时可用（可在系统设置中免费下载高音质增强语音包）。</li>
+<li><strong>在线词典（0 点 · 单词短语）</strong>：适合简短外语词条，遇到较长句子与释义时自动由本机语音补充。</li>
+<li><strong>云端引擎（0.1～1.2 点 / 10 字符 · 样音免费试听）</strong>：覆盖 90+ 语种与 10 种中文方言口音，按所选音色档位透明扣点：
+<ul>
+<li><strong>高音质</strong>：<code>0.1 点/10字符</code>（<code>0.01 点/字符</code>）</li>
+<li><strong>神经网络</strong>：<code>0.4 点/10字符</code>（<code>0.04 点/字符</code>）</li>
+<li><strong>超自然</strong>：<code>0.6 点/10字符</code>（<code>0.06 点/字符</code>）</li>
+<li><strong>演播级</strong>：<code>0.8 点/10字符</code>（<code>0.08 点/字符</code>）</li>
+<li><strong>超拟真 Pro</strong>：<code>1.2 点/10字符</code>（<code>0.12 点/字符</code>）</li></ul>
+</li>
+<li><strong>本地缓存与个人 iCloud 自动同步</strong>：云端语音仅在首次播放时按实际发声的非空白字符（不含空格与换行，精确到 <code>0.01</code> 点）扣点，随后自动缓存在本机并通过你的个人 <strong>iCloud 备份</strong> 跨设备同步轻量目录索引，<strong>在多台 Apple 设备间按需取回与重复播放均 0 点免费</strong>；使用「免读批注」标记的音标/备注或开启「自动跳过括号、音标与语法标注」时，跳过内容同样 0 点免费。</li></ul>
+
+<hr>
+<h2 id="七卡片容量听力点数pro-会员与账号管理">七、卡片容量、听力点数、Pro 会员与账号管理</h2>
+<h3 id="1-卡片容量与听力点数规则">1. 卡片容量与听力点数规则</h3>
+<ul>
+<li><strong>免费卡片容量</strong>：每位用户注册后初始获赠 <strong>800 张</strong> 免费在学卡片容量。仅 <strong>「已学过 / 标为掌握 / 用户标记」</strong> 的卡片占用容量（全库去重，每张只计 1 次）；<strong>全新未学习卡片与仅浏览卡片均不占容量</strong>。在 <strong>「我的」</strong> 页点击 <strong>「卡片容量」</strong> 卡片可查看各卡组占用与清理无归属残留卡片。</li>
+<li><strong>听力点数双池与透明消耗</strong>：订阅期间获赠的当期点数（订阅期内有效）与单独购买的永久点数包（永不过期）分别统计，消费时<strong>优先扣减订阅期赠送点数</strong>，不足再扣永久点数；余额不足时自动平滑回退免费 <strong>本机语音</strong>，绝不欠费。点击 <strong>「我的」</strong> 页的 <strong>「听力点数」</strong> 卡片即可查看今日 / 近 7 日 / 累计消耗及各档音色约可读字符数。</li></ul>
+
+<h3 id="2-pro-会员订阅与单项补充包卡位--点数">2. Pro 会员订阅与单项补充包（卡位 / 点数）</h3>
+<ul>
+<li><strong>Pro 会员方案</strong>：提供 <strong>按月订阅</strong> 与 <strong>按年订阅</strong>（具体价格以应用内购买页实时显示为准）。首次订阅按年方案且符合 Apple 试用资格的 Apple ID 可享 <strong>7 天免费试用</strong>（试用期先开放 <code>300 张卡片容量 + 250 听力点数</code>，第 7 天付费转正后补足当年完整额度）。</li>
+<li><strong>Pro 核心权益</strong>：
+<ul>
+<li>朗读模式 <strong>慢速二次强化朗读</strong>；</li>
+<li>内置词库每日下载上限提升至 <strong>10 本/天</strong>；</li>
+<li>支持自选 <strong>6–8 位专属数字 ID</strong>（每 30 天可修改一次，会员到期后仍保留 30 天宽限期）；</li>
+<li><strong>按月订阅赠送</strong>：订阅期每月获赠 <strong>+600 张卡片容量 + 800 听力点数</strong>；</li>
+<li><strong>按年订阅赠送</strong>：订阅期每年获赠 <strong>+8,000 张卡片容量 + 10,000 听力点数</strong>；</li>
+<li><strong>到期卡片保留</strong>：月卡或年卡到期后，订阅期内已经学过的卡片会自动保留在你的永久存量额度中，仅收回尚未使用的空余名额。</li></ul>
+</li>
+<li><strong>单项永久补充包（非订阅用户也可直接购买）</strong>：
+<ul>
+<li><strong>扩充卡片容量</strong>（+600 / +1,800 / +4,500 / +9,800 张）：买断后 <strong>永久有效</strong>，支持累加并随账号跨设备同步（不含听力点数）。</li>
+<li><strong>补充听力点数</strong>（+400 / +1,500 / +4,500 / +12,000 点）：买断后 <strong>永久有效</strong>，无需开通会员即可直接使用全部云端语音档位（不增加卡片上限）。</li></ul>
+</li></ul>
+
+<h3 id="3-管理订阅取消自动续费恢复购买与退款">3. 管理订阅、取消自动续费、恢复购买与退款</h3>
+<ul>
+<li><strong>管理或取消自动续费</strong>：打开设备系统 <strong>「设置」→ 顶部「Apple ID」→「订阅」→「码住单词」</strong>（或在应用内 Pro 订阅页点击「管理当前订阅」）。在当前计费周期结束前至少 24 小时取消即可停止下期自动扣费。</li>
+<li><strong>恢复购买 / 换机同步</strong>：在新设备使用同一 Apple ID 登录即可自动同步已购容量、听力点数与订阅权益；也可在「升级 Pro」「扩充卡片容量」或「补充听力点数」页面点击 <strong>「同步并恢复已购额度」</strong> / <strong>「恢复购买」</strong>。</li>
+<li><strong>申请退款</strong>：所有应用内购买均通过 Apple App Store 结算，如需退款请直接访问 Apple 官方问题报告页面 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> 提交申请。</li></ul>
+
+<h3 id="4-邮箱绑定与注销账号">4. 邮箱绑定与注销账号</h3>
+<ul>
+<li><strong>绑定/更换邮箱</strong>：在 <strong>「我的 → 点击顶部头像/昵称 → 账号与安全 → 邮箱」</strong> 中绑定、更换或解绑邮箱，用于接收验证码与账号安全提醒。</li>
+<li><strong>删除/注销账号</strong>：在 <strong>「我的 → 点击顶部头像/昵称 → 账号与安全 → 删除账号」</strong> 中可永久删除服务端保存的账号数据（已购容量与点数记录、订阅赠送额度、绑定关系）。<strong>本机的卡片与学习记录会保留，不受影响。</strong></li>
+<li>⚠️ <strong>重要提醒</strong>：注销账号 <strong>不会自动取消</strong> App Store 订阅。如你当前仍有生效的连续订阅，请务必先在系统「设置 → Apple ID → 订阅」中取消，以免后续继续扣费。</li></ul>
+
+<hr>
+<h2 id="八常见问题排查faq">八、常见问题排查（FAQ）</h2>
+<p><strong>Q1：为什么我导入了一本几千词的词书，但「卡片容量」显示并没有增加？</strong><br>A：这是正常现象。<strong>未学习的新卡片完全不占用容量</strong>，只有当你开始学习（点击忘记/模糊/记住）、标为掌握或用户标记后，该卡片才会计入已用容量。</p>
+<p><strong>Q2：会员到期后，我已经背过的单词会丢失吗？</strong><br>A：不会丢失。你的卡片内容、学习记录以及在订阅期内已经学过的卡片额度都会继续保留；会员到期时只会收回你尚未使用的赠送卡片名额（当期未用完的订阅赠点到期不结转，但你单独购买的永久听力点数永不过期），不会删除你已背诵的卡片。</p>
+<p><strong>Q3：多台设备之间如何同步卡组、学习记录与已播语音？为什么有时同步变慢？</strong><br>A：卡组、媒体附件、学习记录以及已播放过的云端语音均可通过你的个人 <strong>iCloud 备份（CloudKit）</strong> 免费跨设备同步（可在 <strong>「我的 → iCloud 备份」</strong> 查看与管理）。新卡组默认仅保存在本机，按需在卡组右上角「更多 → iCloud 备份」或「iCloud 备份」页点 <code>+</code> 手动上传一次后，此后该卡组就会自动持续备份。请确保多台设备：</p>
+<ol>
+<li>登录了 <strong>同一个 Apple ID</strong>；</li>
+<li>在系统 <strong>「设置 → Apple ID → iCloud」</strong> 中已开启 <strong>iCloud 云盘</strong> 及 <strong>码住单词</strong> 的同步开关；</li>
+<li>设备网络连接正常且 iCloud / 本地存储空间充足。首次上传或拉取大型带图卡组时可能需要一些时间完成打包传输；另一台设备不会后台静默覆盖本机数据，遇到「云端有新版」或「版本冲突」时可并排对比卡片数与学习记录后选择保留哪一版；每次用云端覆盖本机前，系统还会自动把覆盖前的本机数据留存到 <strong>「备份设置 → 本机安全备份」</strong>（仅存本机不占 iCloud 空间，每组保留最近 3 份），随时可一键恢复。如果在某台设备上清理了本地发音缓存以节省空间，后续再次播放已同步语音时会自动从你的 iCloud 免费取回。</li></ol>
+
+<p><strong>Q4：点击发音没有声音，或者提示当前引擎不支持某语种怎么办？</strong><br>A：请依次检查以下几点：</p>
+<ol>
+<li>确认设备未处于静音状态或媒体音量未调至最低；</li>
+<li>点击卡片左下角 <strong>「语种 · 发音」</strong> 胶囊，确认卡片语种与实际内容语种一致；若当前引擎不支持该语种，请切换为 <strong>「本机语音」</strong> 或支持该语种的 <strong>「云端引擎」</strong> 音色（覆盖 90+ 语种与 10 种中文方言口音）；</li>
+<li>若使用 <strong>「本机语音」</strong> 时声音偏机械或无法发声，可前往 iPhone/iPad 系统 <strong>「设置 → 辅助功能 → 朗读内容 → 声音」</strong>（Mac 前往 <strong>「系统设置 → 辅助功能 → 朗读内容 → 系统声音」</strong>）中下载对应语种的高质量/增强语音包。</li></ol>
+
+<p><strong>Q5：购买 Pro 会员、容量包或听力点数后没有立即生效怎么办？</strong><br>A：请先确认网络正常，然后进入 <strong>「我的」</strong> 页面点击「卡片容量」或「听力点数」卡片刷新一次，或打开「升级 Pro」「扩充卡片容量」「补充听力点数」页面点击底部的 <strong>「同步并恢复已购额度」</strong> / <strong>「恢复购买」</strong>。如仍未生效，请截图购买凭证并附带你的账号 ID 联系客服处理。</p>
+<p><strong>Q6：从 Excel / 表格导出的 CSV 文件导入后出现中文乱码或格式错误？</strong><br>A：请检查文件是否使用 <strong>UTF-8</strong> 编码保存（在 Excel 中建议选择「CSV UTF-8（逗号分隔）(*.csv)」导出），并确保每行至少包含 1 列正面内容（推荐至少包含正面、反面 2 列）。你也可以先在 <strong>「卡组 → <code>+</code> → 从 Excel / 电子表格导入」</strong> 中查看 1:1 表格排版图示规范或复制内置 AI 制表指令。</p>
+<p><strong>Q7：为什么我在卡组右上角点击 <code>...</code>（「更多」）找不到「导出卡组」？</strong><br>A：仅用户自行创建或通过外部文件（如 <code>.xlsx / .csv / .apkg / .md / .opml / .xml</code>）/ AI 批量导入的卡组支持导出 <code>.markidexdeck</code> 归档文件或发起加密分享。通过内置「词书」词库中心直接下载导入的词书受版权保护，不提供导出与分享入口。</p>
+<p><strong>Q8：学习页的浮动按钮或工具栏图标调乱了，怎么恢复默认布局？</strong><br>A：</p>
+<ul>
+<li><strong>恢复浮动评分 / 切换 / 附页按钮的默认编组与位置</strong>：在学习页点击卡片右上角的 <strong>「按钮编组」</strong> 图标进入编排态，点击重置按钮并选择 <strong>「确定重置」</strong> 即可。</li>
+<li><strong>恢复右上角与下方工具栏的默认图标顺序</strong>：点击学习页齿轮图标进入 <strong>「卡片设置 → 按钮」</strong>，在工具栏按钮布局区域右上角点击 <strong>「恢复默认」</strong> 即可。</li></ul>
+
+<hr>
+<h2 id="九联系技术支持">九、联系技术支持</h2>
+<p>如果你在使用过程中遇到 Bug、闪退、同步或购买异常，或希望反馈新功能与词库需求，欢迎随时通过以下官方渠道联系我们：</p>
+<ul>
+<li><strong>技术支持邮箱</strong>：<code>mazhudanci@163.com</code></li>
+<li><strong>客服微信</strong>：<code>mazhudanci</code>（添加好友时请备注你遇到的问题，可节省沟通时间）</li></ul>
+
+<blockquote class="callout"><p>📬 <strong>为了更快为你定位和解决问题，来信或留言时建议一并附上</strong>：<br><br>1. 你的账号数字 ID（在应用内 <strong>「我的」</strong> 页面头像旁查看）；<br><br>2. 设备型号与系统版本（如 iPhone 16 Pro · iOS 26 / Mac · macOS 26）；<br><br>3. 应用版本号（在 <strong>「我的 → 关于 码住单词」</strong> 查看）；<br><br>4. 简要的问题描述或相关界面截图。</p></blockquote>
+<p>感谢你使用 <strong>码住单词</strong>，祝你学习高效、记忆长存！</p>
+    </article>
+    <footer class="footer">© 码住单词 / Markidex</footer>
+  </main>
+</body>
+</html>

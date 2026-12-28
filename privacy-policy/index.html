@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>码住单词 隐私政策</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #F5F5F7;
+  --card-bg: #FFFFFF;
+  --text: #1D1D1F;
+  --text-secondary: #515154;
+  --muted: #86868B;
+  --border: rgba(0, 0, 0, 0.08);
+  --accent: #0066CC;
+  --callout-bg: #F2F6FC;
+  --callout-border: #007AFF;
+  --code-bg: rgba(0, 0, 0, 0.055);
+  --th-bg: #FAFAFC;
+  --pill-bg: rgba(0, 0, 0, 0.05);
+  --pill-active-bg: #1D1D1F;
+  --pill-active-text: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card-bg: #1C1C1E;
+    --text: #F5F5F7;
+    --text-secondary: #D1D1D6;
+    --muted: #98989D;
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #4DA3FF;
+    --callout-bg: rgba(10, 132, 255, 0.12);
+    --callout-border: #0A84FF;
+    --code-bg: rgba(255, 255, 255, 0.11);
+    --th-bg: rgba(255, 255, 255, 0.05);
+    --pill-bg: rgba(255, 255, 255, 0.09);
+    --pill-active-bg: #F5F5F7;
+    --pill-active-text: #1D1D1F;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  background: color-mix(in srgb, var(--card-bg) 84%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand-icon {
+  border-radius: 7px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+}
+.brand-sub {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-pills {
+  display: inline-flex;
+  gap: 6px;
+}
+.nav-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 550;
+  text-decoration: none;
+  color: var(--text-secondary);
+  background: var(--pill-bg);
+  transition: opacity 0.15s ease;
+}
+.nav-pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+}
+.container {
+  max-width: 840px;
+  margin: 24px auto 56px;
+  padding: 0 16px;
+}
+.doc-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 36px 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+@media (max-width: 600px) {
+  .container { margin: 12px auto 36px; padding: 0 10px; }
+  .doc-card { padding: 22px 18px; border-radius: 14px; }
+  body { font-size: 15px; }
+}
+h1 {
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 0 0 14px;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: 20px;
+  line-height: 1.38;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 72px;
+}
+h3 {
+  font-size: 16.5px;
+  line-height: 1.45;
+  margin: 22px 0 8px;
+  scroll-margin-top: 72px;
+}
+p { margin: 10px 0; color: var(--text-secondary); }
+strong { color: var(--text); font-weight: 620; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul, ol {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+  color: var(--text-secondary);
+}
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0 6px; }
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 26px 0;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--text);
+  word-break: break-word;
+}
+.callout {
+  margin: 16px 0;
+  padding: 13px 16px;
+  background: var(--callout-bg);
+  border-left: 3.5px solid var(--callout-border);
+  border-radius: 10px;
+}
+.callout p { margin: 4px 0; color: var(--text); }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--th-bg);
+  font-weight: 620;
+  color: var(--text);
+  white-space: nowrap;
+}
+td { color: var(--text-secondary); }
+tr:last-child td { border-bottom: 0; }
+.footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/privacy">
+        <svg class="brand-icon" viewBox="0 0 1024 1024" width="30" height="30" aria-hidden="true">
+  <rect width="1024" height="1024" rx="228" fill="#FFFFFF"/>
+  <path fill="#30B0C7" d="M714 340L794 282L874 282L874 754A80 80 0 0 1 714 754Z"/>
+  <path fill="#33CC66" d="M512 580L728.72 235.75A80 80 0 0 1 859.28 328.25L577.28 726.25L512 680Z"/>
+  <path fill="#FF9929" d="M230 282L295.28 235.75L577.28 633.75A80 80 0 0 1 446.72 726.25L230 420Z"/>
+  <path fill="#FF4545" d="M150 754L150 282A80 80 0 0 1 310 282L310 754A80 80 0 0 1 150 754Z"/>
+  <circle cx="230" cy="282" r="29" fill="#FFFFFF"/>
+  <circle cx="512" cy="680" r="29" fill="#FFFFFF"/>
+  <circle cx="794" cy="282" r="29" fill="#FFFFFF"/>
+</svg>
+        <span>码住单词 <span class="brand-sub">/ Markidex</span></span>
+      </a>
+      <nav class="nav-pills" aria-label="文档导航">
+        <a class="nav-pill" href="/support">使用指南与技术支持</a>
+        <a class="nav-pill active" href="/privacy">隐私政策</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article class="doc-card">
+<h1 id="码住单词-隐私政策">码住单词 隐私政策</h1>
+<p>更新日期：2026 年 12 月 28 日</p>
+<p>「码住单词」（以下称「本应用」或「我们」）由本应用的开发与运营方提供。本政策适用于 iOS、iPadOS 与 macOS 版本的「码住单词」。</p>
+<p>欢迎你选择本应用！我们将通过本政策向你说明我们在你使用产品与服务时<strong>收集、使用、存储和共享信息的情况，以及你享有的相关权利</strong>。我们采用多方面的安全保护措施，以确保对你的信息保护处于合理的安全水平。</p>
+<p><strong>本政策将帮助你了解以下内容：</strong></p>
+<ul>
+<li><a href="#%E4%B8%80%E6%88%91%E4%BB%AC%E6%94%B6%E9%9B%86%E4%BF%A1%E6%81%AF%E7%9A%84%E7%9B%AE%E7%9A%84">一、我们收集信息的目的</a></li>
+<li><a href="#%E4%BA%8C%E6%88%91%E4%BB%AC%E5%A6%82%E4%BD%95%E6%94%B6%E9%9B%86%E4%BF%A1%E6%81%AF">二、我们如何收集信息</a></li>
+<li><a href="#%E4%B8%89%E6%88%91%E4%BB%AC%E5%A6%82%E4%BD%95%E5%AD%98%E5%82%A8%E5%92%8C%E4%BD%BF%E7%94%A8%E4%BF%A1%E6%81%AF">三、我们如何存储和使用信息</a></li>
+<li><a href="#%E5%9B%9B%E6%88%91%E4%BB%AC%E5%A6%82%E4%BD%95%E5%85%B1%E4%BA%AB%E8%BD%AC%E8%AE%A9%E5%92%8C%E6%8A%AB%E9%9C%B2%E4%BF%A1%E6%81%AF">四、我们如何共享、转让和披露信息</a></li>
+<li><a href="#%E4%BA%94%E4%BD%A0%E7%9A%84%E6%9D%83%E5%88%A9">五、你的权利</a></li>
+<li><a href="#%E5%85%AD%E6%88%91%E4%BB%AC%E5%A6%82%E4%BD%95%E4%BF%9D%E6%8A%A4%E4%BF%A1%E6%81%AF">六、我们如何保护信息</a></li>
+<li><a href="#%E4%B8%83%E6%88%91%E4%BB%AC%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E6%9C%AA%E6%88%90%E5%B9%B4%E4%BA%BA%E7%9A%84%E4%BF%A1%E6%81%AF">七、我们如何处理未成年人的信息</a></li>
+<li><a href="#%E5%85%AB%E6%9C%AC%E6%94%BF%E7%AD%96%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0">八、本政策如何更新</a></li>
+<li><a href="#%E4%B9%9D%E5%A6%82%E4%BD%95%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC">九、如何联系我们</a></li>
+<li><a href="#%E5%8D%81%E5%85%B6%E4%BB%96">十、其他</a></li></ul>
+
+<p><strong>【特别提示】</strong> 请你在使用本应用前仔细阅读本政策。<strong>一旦你使用本应用，即意味着你同意本政策并同意我们按照本政策处理你的相关信息。</strong></p>
+<p><strong>我们不会投放任何广告，不接入任何第三方广告或行为分析 SDK，也不会向任何一方出售或出租你的个人信息。</strong></p>
+<hr>
+<h2 id="一我们收集信息的目的">一、我们收集信息的目的</h2>
+<p>我们基于下列目的使用你的信息：</p>
+<ol>
+<li>提供核心功能：卡片管理、学习记录同步、词书下载、发音播放；</li>
+<li>执行账号验证、会话维持与设备真实性校验；</li>
+<li>校验 App 内购买、发放会员权益、统计每日免费额度；</li>
+<li>保障服务安全稳定：限流、识别滥用、排查故障；</li>
+<li>根据法律规定，在国家有关机关依法查询时配合提供；</li>
+<li>在紧急情况下，为保护其他用户和社会公众的合法权益。</li></ol>
+
+<hr>
+<h2 id="二我们如何收集信息">二、我们如何收集信息</h2>
+<h3 id="1-你主动提供的信息">1. 你主动提供的信息</h3>
+<p>（1）<strong>账号登录</strong>：你可以通过 Apple 的「通过 Apple 登录」或<strong>邮箱验证码</strong>创建并登录账号（也可暂不登录直接离线使用本机功能）。通过 Apple 登录时，我们会获得 Apple 提供的一个稳定用户标识，用于识别你的账号并关联学习数据与购买权益；是否提供姓名、邮箱由你在 Apple 的授权界面自行选择，<strong>不提供不影响使用本应用</strong>。</p>
+<p>（2）<strong>头像</strong>：你可以选择上传头像图片（不超过 512 KB），用于在应用内展示。不上传可以正常使用。</p>
+<p>（3）<strong>邮箱</strong>：你可以选择绑定邮箱，用于接收验证码与账号安全提醒。不绑定不影响使用。</p>
+<h3 id="2-你使用服务时产生的信息">2. 你使用服务时产生的信息</h3>
+<p>（1）<strong>学习数据</strong>：卡片内容、学习进度、复习记录。这些数据<strong>保存在你的设备本地与 iCloud 账户</strong>中。</p>
+<p>（2）<strong>发音请求</strong>：待朗读的文本、语种、音色与字符数。文本会发送到我们的服务器用于合成语音（见第三节）。</p>
+<p>（3）<strong>词书下载</strong>：下载了哪本词书、下载时间、当日已下载数量，用于计算免费额度。</p>
+<p>（4）<strong>购买与订阅</strong>：App Store 交易标识、订阅状态与到期时间。</p>
+<h3 id="3-我们自动收集的设备与网络信息">3. 我们自动收集的设备与网络信息</h3>
+<p>为保障服务安全，我们会收集：<strong>设备生成的随机标识、App Attest 设备公钥与密钥标识、IP 地址、User-Agent、请求时间与请求路径</strong>。</p>
+<p>其中 IP 地址用于限流与反滥用，<strong>部分以不可逆的哈希形式保存</strong>，不用于用户画像或跨应用追踪。</p>
+<h3 id="4-我们不会收集的信息">4. 我们不会收集的信息</h3>
+<p>通讯录、精确或粗略位置、摄像头、广告标识符（IDFA）、健康数据。本应用未申请上述任何系统权限，也不会在后台自动读取你的剪贴板或完整照片图库（插入卡片配图或上传头像时，均通过系统安全选择器由你单次指定图片）。</p>
+<p>我们仅在你主动触发对应功能时按需向你申请以下系统权限（你可随时在系统设置中关闭，关闭后不影响其他功能）：</p>
+<ul>
+<li><strong>「通知」</strong>：用于学习提醒，通知由设备本地生成、不经过我们的服务器；</li>
+<li><strong>「麦克风」</strong>：仅在你主动使用卡片「录制语音」功能时申请，用于录制卡片自定义发音与口语笔记，录音文件仅保存在你的设备本地与个人 iCloud 账户中，不上传至我们的服务器；</li>
+<li><strong>「向相册添加图片」</strong>：仅在你主动将学习打卡海报保存到相册时申请（仅单向写入该图片，不读取相册已有照片）。</li></ul>
+
+<hr>
+<h2 id="三我们如何存储和使用信息">三、我们如何存储和使用信息</h2>
+<h3 id="1-存储方式与期限">1. 存储方式与期限</h3>
+<p>我们通过安全的方式存储信息，包括设备本地存储、我们的服务器数据库与访问日志。<strong>我们只会在实现服务目的所必需的时间内，或法律法规规定的期限内保存你的信息。</strong></p>
+<div class="table-wrap"><table><thead><tr><th>信息</th><th>保存位置</th><th>期限</th></tr></thead><tbody>
+<tr><td>卡片与学习记录</td><td>你的设备与 iCloud 账户</td><td>由你控制，删除即删除</td></tr>
+<tr><td>账号会话</td><td>服务器与设备钥匙串</td><td>90 天，或你主动退出后失效</td></tr>
+<tr><td>头像</td><td>我们的服务器</td><td>至你删除、替换头像或注销账号</td></tr>
+<tr><td>发音请求与合成结果</td><td>我们的服务器</td><td>合成音频按「文本 + 音色」缓存复用，缓存不包含账号标识</td></tr>
+<tr><td>词书下载与额度记录</td><td>我们的服务器</td><td>按日统计，历史仅保留汇总计数</td></tr>
+<tr><td>设备凭证（App Attest）</td><td>我们的服务器</td><td>定期清理长期未使用的凭证</td></tr>
+<tr><td>访问日志</td><td>我们的服务器</td><td>有限天数，用于安全与故障排查</td></tr>
+</tbody></table></div>
+<h3 id="2-存储地域">2. 存储地域</h3>
+<p><strong>我们将境内收集的信息存储于中国境内</strong>（服务器部署于中国杭州）。</p>
+<h3 id="3-使用规则">3. 使用规则</h3>
+<p>我们会按照本政策所述的用途使用信息。<strong>如我们使用你的信息超出了收集时所声称的目的及具有直接或合理关联的范围，我们会在使用前再次向你告知并征得你的明示同意。</strong></p>
+<p>我们不会将你的学习内容、发音文本或身份信息用于广告、用户画像，也不会向第三方出售。</p>
+<hr>
+<h2 id="四我们如何共享转让和披露信息">四、我们如何共享、转让和披露信息</h2>
+<p>我们不会向任何无关第三方提供、出售、出租或分享你的个人信息，以下情形除外：</p>
+<ol>
+<li><strong>为提供服务所必需</strong>：我们使用 Apple 提供的 iCloud（CloudKit）与 StoreKit 服务实现数据同步与内购校验；使用阿里云的服务实现服务器托管、发音合成、词书分发与邮件发送。我们仅向这些服务商传输提供服务所必需的最小信息，并要求其履行保密与安全义务。</li>
+<li><strong>发音功能的特别说明</strong>：发音由我们的服务器完成，<strong>合成所需的文本仅用于生成音频，不会与你的账号身份一并提供给任何第三方</strong>。服务器端可能调用第三方语音合成能力，但我们不会向其传输你的账号标识、设备标识或学习数据。</li>
+<li><strong>法律要求</strong>：根据法律法规规定，或应行政、司法机关的合法要求，我们可能披露必要的信息。</li>
+<li><strong>你自行公开的信息</strong>：你主动在应用中公开的信息，可能被其他用户看到。</li>
+<li><strong>转让</strong>：如发生合并、收购或资产转让，我们会要求承继方继续受本政策约束，否则将重新征得你的同意。</li></ol>
+
+<hr>
+<h2 id="五你的权利">五、你的权利</h2>
+<h3 id="1-访问与更正">1. 访问与更正</h3>
+<p>你可以在应用内查看并修改昵称、头像、卡片内容与学习记录。</p>
+<h3 id="2-删除">2. 删除</h3>
+<p>你可以删除卡片、取消邮箱绑定、清除本地缓存数据。</p>
+<h3 id="3-撤回授权">3. 撤回授权</h3>
+<p>你可以随时在系统设置中关闭 iCloud 同步或通知权限。撤回同意不影响此前的处理。</p>
+<h3 id="4-注销账号">4. 注销账号</h3>
+<p>你可以在应用内通过 <strong>「我的 → 账号安全 → 删除账号」</strong> 注销账号。提交后我们会立即清除服务器上与该账号关联的数据（会话、头像、绑定邮箱、额度记录），并向你绑定的邮箱发送确认邮件。<strong>本机的卡片与学习记录不受影响。</strong></p>
+<p>注销后我们将停止为你提供服务，并在超出必要保存期限后删除相关信息或作匿名化处理，法律法规另有规定的除外。</p>
+<hr>
+<h2 id="六我们如何保护信息">六、我们如何保护信息</h2>
+<ol>
+<li>客户端与服务器之间的全部通信使用 TLS 加密；</li>
+<li>服务器密钥仅保存在受控环境中，不下发到客户端；</li>
+<li>通过 App Attest 设备证明、请求签名与限流，降低账号滥用与刷量风险；</li>
+<li>生产数据库仅在内网访问，不对公网开放；</li>
+<li><strong>若发生个人信息泄露等安全事件，我们会启动应急预案，并以应用内公告、推送或邮件等方式告知你事件情况、处置措施与建议。</strong></li></ol>
+
+<hr>
+<h2 id="七我们如何处理未成年人的信息">七、我们如何处理未成年人的信息</h2>
+<p>本应用不面向未满 14 周岁的儿童。<strong>如果你是未满 14 周岁的未成年人，应在监护人监护、指导并获得监护人同意的情况下使用本应用。</strong></p>
+<p>若我们发现自己在未事先获得可证实的监护人同意的情况下收集了未成年人的个人信息，将尽快删除相关数据。监护人如有疑问，可通过下方方式联系我们。</p>
+<hr>
+<h2 id="八本政策如何更新">八、本政策如何更新</h2>
+<p>本政策发生实质性变更时，我们会在应用内发布最新版本并更新生效日期；重大变更会在应用内显著提示。<strong>如你不同意变更后的内容，可以停止使用本应用。</strong></p>
+<hr>
+<h2 id="九如何联系我们">九、如何联系我们</h2>
+<p>如你对本政策或你的个人信息有任何疑问、意见或请求，请通过以下方式联系我们：</p>
+<p><strong>邮箱：<a href="mailto:mazhudanci@163.com">mazhudanci@163.com</a></strong></p>
+<p>我们将在收到请求后 <strong>15 个工作日内</strong>回复。</p>
+<hr>
+<h2 id="十其他">十、其他</h2>
+<ol>
+<li>本政策自发布之日起生效。</li>
+<li>本政策未尽事宜，适用《中华人民共和国个人信息保护法》《网络安全法》等法律法规的规定。</li>
+<li>因本政策引起的争议，双方应友好协商解决；协商不成的，可依法向有管辖权的人民法院提起诉讼。</li></ol>
+
+    </article>
+    <footer class="footer">© 码住单词 / Markidex</footer>
+  </main>
+</body>
+</html>
